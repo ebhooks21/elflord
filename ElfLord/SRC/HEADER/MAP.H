@@ -102,4 +102,9 @@ MapCell* checkPlayerLookingAt(Map* m, Player* p);
  */
 void performEntityActions(Map* m, Game* g, Player* p);
 
+/**
+ * Function to perform entity movements.
+ */
+void performEntityMovements(Map* m, Game* g, Player* p);
+
  #endif

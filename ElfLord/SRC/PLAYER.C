@@ -32,7 +32,7 @@ Player* initPlayer() {
 	p->name = "Desryn\0";
 	p->pPos.x = 3.5;
 	p->pPos.y = 3.5;
-	p->angle = 90;
+	p->angle = ((3 * M_PI) / 2);
 	p->moveSpeed = .15f;
 	p->rotSpeed = .1f;
 	p->fov = M_PI / 3;	
@@ -169,33 +169,35 @@ void meleeAttackEnemy(Player* p, Game* g, Entity* e) {
 	int dmg = 0;
 	char msg[30];
 
-	if(hChance < 5) {
-		//Miss
-		sprintf(msg, "You missed %s.", (e->ent.enemy)->name);
-		addMessage(&g->msgA, msg);	
-	}
+	if(e->type != E_ENEMY) {
+		if(hChance < 5) {
+			//Miss
+			sprintf(msg, "You missed %s.", (e->ent.enemy)->name);
+			addMessage(&g->msgA, msg);	
+		}
 
-	else {
-		//Hit
-		dmg = calculatePlayerMeleeHitDamage(p, e);
-		(e->ent.enemy)->currHP -= dmg;
+		else {
+			//Hit
+			dmg = calculatePlayerMeleeHitDamage(p, e);
+			(e->ent.enemy)->currHP -= dmg;
 
-		sprintf(msg, "You hit for %d damage.", dmg);
-		addMessage(&g->msgA, msg);
+			sprintf(msg, "You hit for %d damage.", dmg);
+			addMessage(&g->msgA, msg);
 
-		//Check to see if the enemy died
-		if((e->ent.enemy)->currHP <= 0) {
-			//Entity died
-			e->active = 0;
+			//Check to see if the enemy died
+			if((e->ent.enemy)->currHP <= 0) {
+				//Entity died
+				e->active = 0;
 
-			//Swap out for health
-			if(((rand() % 10) + 1) >= 7) {
-				e->ent.enemy = NULL;
-				e->ent.item = initItem();
-				(e->ent.item)->name = "Health";
-				e->spriteType = I_HEALTH;
-				e->type = E_ITEM;
-				e->active = 1;
+				//Swap out for health
+				if(((rand() % 10) + 1) >= 7) {
+					e->ent.enemy = NULL;
+					e->ent.item = initItem();
+					(e->ent.item)->name = "Health";
+					e->spriteType = I_HEALTH;
+					e->type = E_ITEM;
+					e->active = 1;
+				}
 			}
 		}
 	}
