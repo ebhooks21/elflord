@@ -7,6 +7,7 @@
 #include "HEADER/STATS.H"
 #include "HEADER/MAPLO.H"
 #include "HEADER/PLAYER.H"
+#include "HEADER/ENTITY.H"
 #include <stdlib.h>
 #include <stdio.h>
 #include <math.h>
@@ -37,15 +38,38 @@ void destroyEnemy(Enemy* e) {
 /**
  * Function to move the enemy.
  */
-void moveEnemy(Game* g, float mAmnt) {
-	
+void moveEnemy(Enemy* e, Game* g, Entity* ent, float mAmnt) {
+	//Variable for the player
+	Player* p = g->p;
+
+	//Set the angle
+	e->angle = atan2(p->pPos.y - ent->ePos.y, p->pPos.x - ent->ePos.x);
+
+	//Variable for the area the enemy is walking to
+	MapCell* mcX;
+	MapCell* mcY;
+
+	//Calculate the enemy's movement
+	float nextX = ent->ePos.x + (float)(cos(e->angle) * mAmnt);
+	float nextY = ent->ePos.y + (float)(sin(e->angle) * mAmnt);
+
+	if(((nextX >= p->pPos.x + 0.5f) || (nextX <= p->pPos.x - 0.5f)) ||
+	((nextY >= p->pPos.y + 0.5f) || (nextY <= p->pPos.y - 0.5f))) {
+		mcX = getMapCell(g->currMap, nextX, ent->ePos.y);
+		mcY = getMapCell(g->currMap, ent->ePos.x, nextY);
+
+		if((mcX->cType == M_CELL_EMPTY) && (mcY->cType == M_CELL_EMPTY)) {
+			ent->ePos.x = nextX;
+			ent->ePos.y = nextY;
+		}
+	}
 }
 
 /**
  * Function to rotate the enemy.
  */
 void rotateEnemy(Enemy* e, double amount) {
-	
+		
 }
 
 /**
