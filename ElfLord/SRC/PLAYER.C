@@ -12,6 +12,7 @@
 #include "HEADER/MCELLTYP.H"
 #include "HEADER/ENEMY.H"
 #include "HEADER/ENTITY.H"
+#include "HEADER/ENTTYP.H"
 #include "HEADER/ITEM.H"
 #include <stdlib.h>
 #include <stdio.h>
@@ -169,7 +170,7 @@ void meleeAttackEnemy(Player* p, Game* g, Entity* e) {
 	int dmg = 0;
 	char msg[30];
 
-	if(e->type != E_ENEMY) {
+	if(e->type == E_ENEMY) {
 		if(hChance < 5) {
 			//Miss
 			sprintf(msg, "You missed %s.", (e->ent.enemy)->name);
@@ -190,7 +191,7 @@ void meleeAttackEnemy(Player* p, Game* g, Entity* e) {
 				e->active = 0;
 
 				//Swap out for health
-				if(((rand() % 10) + 1) >= 7) {
+				if(((rand() % 10) + 1) >= 5) {
 					e->ent.enemy = NULL;
 					e->ent.item = initItem();
 					(e->ent.item)->name = "Health";
@@ -212,7 +213,12 @@ int calculatePlayerMeleeHitDamage(Player* p, Entity* e) {
 
 	//Take into account enemy armor, resistences, etc.
 
-	dmg += (rand() % 5) + 1;
+	dmg += (rand() % 10) + 1;
+
+	if(dmg < 3) {
+		dmg = 3;
+	}
+
 	dmg *= p->stat.str;
 
 	return dmg;
