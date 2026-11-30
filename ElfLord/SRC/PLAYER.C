@@ -32,7 +32,7 @@ Player* initPlayer() {
 	p->name = "Desryn\0";
 	p->pPos.x = 3.5;
 	p->pPos.y = 3.5;
-	p->angle = 0;
+	p->angle = 90;
 	p->moveSpeed = .15f;
 	p->rotSpeed = .1f;
 	p->fov = M_PI / 3;	
