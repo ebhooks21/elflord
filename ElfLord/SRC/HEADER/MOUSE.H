@@ -30,6 +30,9 @@
 
     //Variable for the mouse center position
     Vec2 mCenterPos;
+
+    //Variable for the mouse sensitivity
+    float mouseSens;
  } Mouse;
 
  /**

@@ -38,6 +38,9 @@
 	m->mCenterPos.x = (s->width / 2);
 	m->mCenterPos.y = (s->height / 2);
 
+	//Set the mouse sensitivity
+	m->mouseSens = 0.005f;
+
 	return m;
  }
 
@@ -159,16 +162,10 @@
 		//Calcuate the distance moved
 		mDeltaX = m->mPos.x - m->mCenterPos.x;
 
-		//Check to see if the mouse has moved left or right
-		if(mDeltaX < 0) {
-			//Moved left
-			rotatePlayer(g->p, -((g->p)->rotSpeed));
-		}
-
-		else if(mDeltaX > 0) {
-			//Moved right
-			rotatePlayer(g->p, ((g->p)->rotSpeed));
-		}
+		//Check how much the mouse has moved
+		if(mDeltaX != 0) {
+			rotatePlayer(g->p, (mDeltaX * m->mouseSens));
+		}	
 
 		//Warp the mouse back to center
 		GrMouseWarp(m->mCenterPos.x, m->mCenterPos.y);
