@@ -82,15 +82,17 @@ void destroyEntity(Entity* e) {
  */
 int checkEnemyPlayerProximity(Entity* ent, Player* p) {
 	Vec2f distance;
-	int radius = 1;
+	//int radius = 1;
 
 	//Check proximity to the player
 	distance.x = fabsf((ent->ePos).x - p->pPos.x);
 	distance.y = fabsf((ent->ePos).y - p->pPos.y); 
 
-	if((distance.x * distance.x + distance.y * distance.y) <= (radius * radius)) {
-		return 1;
-	}
+	// if((distance.x * distance.x + distance.y * distance.y) <= (radius * radius)) {
+	// 	return 1;
+	// }
 
-	return 0;
+	// return 0;
+
+	return floor(distance.x * distance.x + distance.y * distance.y);
 }

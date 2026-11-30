@@ -9,6 +9,7 @@
 //Forward delcare the Game structure
 typedef struct game_t Game;
 typedef struct player_t Player;
+typedef struct entity_t Entity;
 
 #ifndef ENEMY_H
 #define ENEMY_H
@@ -38,6 +39,9 @@ typedef struct {
 
 	//Variable for the enemy's stats
 	Stats stat;
+
+	//Variable for the enemy's angle
+	float angle;
 } Enemy;
 
 /**
@@ -53,7 +57,7 @@ void destroyEnemy(Enemy* e);
 /**
  * Function to move the enemy.
  */
-void moveEnemy(Game* g, float mAmnt);
+void moveEnemy(Enemy* e, Game* g, Entity* ent, float mAmnt);
 
 /**
  * Function to rotate the enemy.

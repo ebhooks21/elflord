@@ -216,6 +216,11 @@ Screen* createGameScreen(int width, int height) {
 
 				g->numTicks = 0;
 			}
+
+			if((g->numTicks % 5) == 0) {
+				//Perform entity movement
+				performEntityMovements(g->currMap, g, g->p);
+			}
 			break;
 
         default:

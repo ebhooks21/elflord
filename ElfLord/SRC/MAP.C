@@ -190,7 +190,7 @@ MapCell* checkPlayerLookingAt(Map* m, Player* p) {
  */
 void performEntityActions(Map* m, Game* g, Player* p) {
 	Entity* currEntity = NULL;
-	int canAct = 0;
+	int distance = -1;
 
 	//Loop through the entities and check if any can perform actions
 	for(int i = 0; i < m->numEntites; i++) {
@@ -200,10 +200,39 @@ void performEntityActions(Map* m, Game* g, Player* p) {
 			switch(currEntity->type) {
 				case E_ENEMY:
 					//Check to see if the player is near the enemy
-					canAct = checkEnemyPlayerProximity(currEntity, p);
+					distance = checkEnemyPlayerProximity(currEntity, p);
 
-					if(canAct) {
+					if(distance <= 1) {
 						meleeAttackPlayer(currEntity->ent.enemy, g, p);
+					}
+					break;
+
+				default:
+					break;
+			}
+		}
+	}
+}
+
+/**
+ * Function to perform entity movements.
+ */
+void performEntityMovements(Map* m, Game* g, Player* p) {
+	Entity* currEntity = NULL;
+	int distance = -1;
+
+	//Loop through the entities and check if any can perform actions
+	for(int i = 0; i < m->numEntites; i++) {
+		if(m->entities[i]->active) {
+			currEntity = m->entities[i];
+
+			switch(currEntity->type) {
+				case E_ENEMY:
+					//Check to see if the player is near the enemy
+					distance = checkEnemyPlayerProximity(currEntity, p);
+
+					if((distance > 1) && (distance < 5)) {
+						moveEnemy(currEntity->ent.enemy, g, currEntity, 0.5f);
 					}
 					break;
 

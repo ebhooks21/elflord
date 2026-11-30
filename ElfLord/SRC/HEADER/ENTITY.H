@@ -15,7 +15,7 @@ struct Player;
 #ifndef ENTITY_H
 #define ENTITY_H
 
-typedef struct {
+typedef struct entity_t {
 	//Variable for the entity's location
 	Vec2f ePos;
 

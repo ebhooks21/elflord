@@ -702,7 +702,7 @@ void renderHudArea(Screen* s, Game* g) {
 	GrFilledBox(20, gps->gAreaHeight + 13, fullBarWidth, gps->gAreaHeight + 19, GrAllocColor(10, 70, 10));
 
 	//Current Health
-	GrFilledBox(20, gps->gAreaHeight + 13, ((fullBarWidth * p->currHP) / p->maxHP), gps->gAreaHeight + 19, GrAllocColor(5, 140, 5));
+	GrFilledBox(20, gps->gAreaHeight + 13, 20 + (((fullBarWidth - 20) * p->currHP) / p->maxHP), gps->gAreaHeight + 19, GrAllocColor(5, 140, 5));
 
 	//Health text
 	renderScreenText(healthText, (fullBarWidth / 2) + 12, gps->gAreaHeight + 13, GR_ALIGN_CENTER, GrWhite(), GrNOCOLOR, &GrFont_PC6x8);
@@ -714,7 +714,7 @@ void renderHudArea(Screen* s, Game* g) {
 	GrFilledBox(20, gps->gAreaHeight + 27, fullBarWidth, gps->gAreaHeight + 33, GrAllocColor(10, 10, 70));
 
 	//Current Mana
-	GrFilledBox(20, gps->gAreaHeight + 27, ((fullBarWidth * p->currMP) / p->maxMP), gps->gAreaHeight + 33, GrAllocColor(5, 5, 140));
+	GrFilledBox(20, gps->gAreaHeight + 27, 20 + (((fullBarWidth - 20) * p->currMP) / p->maxMP), gps->gAreaHeight + 33, GrAllocColor(5, 5, 140));
 
 	//Mana text
 	renderScreenText(manaText, (fullBarWidth / 2) + 12, gps->gAreaHeight + 27, GR_ALIGN_CENTER, GrWhite(), GrNOCOLOR, &GrFont_PC6x8);
